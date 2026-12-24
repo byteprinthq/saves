@@ -35,7 +35,7 @@ jobs:
             printf '\nYou need Pterodactyl v2 and [byp](https://github.com/byteprinthq/byteprint). Without byp: download the `.pteroext` file below and upload it in the admin area under Extensions.\n'
             printf '\n## What is in %s\n\n' "${GITHUB_REF_NAME#v}"
             awk -v want="## ${GITHUB_REF_NAME#v}" '$0 == want || index($0, want " ") == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md | sed '/./,$!d'
-            printf '\n## More\n\n[Every feature in pictures, settings, limits](%s#readme)\n' "$at"
+            printf '\n## More\n\n[Every feature in pictures, settings, limits](%s#readme)\n\nMade by [Zrzur](https://zrzur.com), a volunteer project.\n' "$at"
           } > "$RUNNER_TEMP/notes.md"
       - name: Release
         env: { GH_TOKEN: "${{ github.token }}" }
