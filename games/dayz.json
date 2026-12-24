@@ -1,0 +1,3 @@
+{"id":"dayz","game":"DayZ","invocation":"DayZServer","shape":"fixed","paths":["mpmissions/*/storage_1"],
+"wipes":[{"id":"all"}],"keeps":["settings","admins","bans","mods"],"notes":["dayz_paths","no_warn"],
+"sources":["https://zap-hosting.com/en/help/articles/dayz-server-configuration"]}

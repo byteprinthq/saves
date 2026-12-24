@@ -1,0 +1,5 @@
+{"id":"palworld","game":"Palworld","invocation":"PalServer","shape":"folders","roots":["Pal/Saved/SaveGames/0"],"marker":"Level.sav",
+"active":[{"file":"Pal/Saved/Config/LinuxServer/GameUserSettings.ini","format":"ini","key":"DedicatedServerName"},{"file":"Pal/Saved/Config/WindowsServer/GameUserSettings.ini","format":"ini","key":"DedicatedServerName"}],
+"save":["Save"],"warn":"Broadcast {text}","spaces":"_",
+"wipes":[{"id":"all"},{"id":"players","paths":["Players"]}],"keeps":["settings","bans"],"notes":["palworld_paths"],
+"sources":["https://docs.palworldgame.com/settings-and-operation/commands","https://nodecraft.com/support/games/palworld/general/banning-and-unbanning-players-on-your-palworld-server"]}

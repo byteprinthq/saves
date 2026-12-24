@@ -1,0 +1,6 @@
+{"id":"terraria","game":"Terraria and tModLoader","invocation":"TerrariaServer|tModLoader|TShock","shape":"files","roots":["saves/Worlds"],
+"main":["wld"],"with":["wld","wld.bak","twld","twld.bak"],
+"active":[{"var":"WORLD_NAME"},{"file":"serverconfig.txt","format":"line","key":"world","path":true}],
+"save":["save"],"warn":"say {text}",
+"wipes":[{"id":"all"}],"keeps":["settings","bans","characters"],"notes":["terraria_console"],"create":true,
+"sources":["https://github.com/pelican-eggs/games-standalone/tree/main/terraria"]}

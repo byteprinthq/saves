@@ -1,0 +1,41 @@
+{
+  "id": "saves",
+  "name": "Saves",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "See, copy, switch, download, upload and wipe the saves and worlds of game servers, by hand or by plan, with a way back.",
+  "provider": "Saves\\SavesProvider",
+  "autoload": {
+    "Saves\\": "php/"
+  },
+  "requires": {
+    "panel": "^2.0",
+    "php": "^8.3",
+    "sdk": "^2.0"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "savex",
+    "screens": [
+      {
+        "id": "main",
+        "area": "server",
+        "path": "saves",
+        "permission": [
+          "ext.saves.view"
+        ],
+        "nav": {
+          "label": "Saves",
+          "icon": "save",
+          "order": 50
+        },
+        "when": {
+          "runtime": true
+        }
+      }
+    ]
+  }
+}

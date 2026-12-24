@@ -1,0 +1,3 @@
+{"id":"conan","game":"Conan Exiles","invocation":"ConanSandboxServer","shape":"fixed","paths":["ConanSandbox/Saved/game.db","ConanSandbox/Saved/game.db-wal","ConanSandbox/Saved/game.db-shm"],
+"wipes":[{"id":"all"}],"keeps":["settings","mods","bans"],"notes":["conan_name","no_warn"],
+"sources":["https://www.conanexiles.com/dedicated-servers/"]}

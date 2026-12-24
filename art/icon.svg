@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Three worlds kept one behind the other; the front one is marked as the one in play. -->
+  <rect x="136" y="40" width="240" height="72" rx="36" fill="#7dd3c8"/>
+  <rect x="88" y="132" width="336" height="72" rx="36" fill="#2aa79a"/>
+  <rect x="40" y="224" width="432" height="248" rx="56" fill="#17756c"/>
+  <path d="M40 404c52-70 100-88 152-52s92 32 138-20 98-52 142 2v82c0 31-25 56-56 56H96c-31 0-56-25-56-56z" fill="#7dd3c8"/>
+  <circle cx="366" cy="296" r="34" fill="#f5c35b"/>
+</svg>

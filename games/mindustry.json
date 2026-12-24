@@ -1,0 +1,3 @@
+{"id":"mindustry","game":"Mindustry","invocation":"server-release\\.jar|mindustry","shape":"files","roots":["config/saves"],"main":["msav"],"with":["msav"],"version":"mindustry",
+"save":[],"warn":"say {text}","wipes":[{"id":"all"}],"keeps":["settings","admins","bans","maps"],"notes":["mindustry_load"],
+"sources":["https://github.com/Anuken/Mindustry/blob/master/core/src/mindustry/io/SaveIO.java"]}

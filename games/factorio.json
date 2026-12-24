@@ -1,0 +1,4 @@
+{"id":"factorio","game":"Factorio","invocation":"factorio","shape":"files","roots":["saves"],"main":["zip"],"with":["zip"],
+"active":[{"var":"SAVE_NAME"}],"save":["/server-save"],"warn":"/shout {text}",
+"wipes":[{"id":"all"}],"keeps":["settings","admins","bans","mods"],"create":true,
+"sources":["https://wiki.factorio.com/Console","https://wiki.factorio.com/Multiplayer"]}

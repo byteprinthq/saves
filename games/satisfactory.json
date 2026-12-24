@@ -1,0 +1,3 @@
+{"id":"satisfactory","game":"Satisfactory","invocation":"FactoryServer","shape":"files","roots":[".config/Epic/FactoryGame/Saved/SaveGames/server"],
+"main":["sav"],"with":["sav"],"version":"satisfactory","wipes":[{"id":"all"}],"keeps":["settings"],"notes":["satisfactory_load","no_warn"],
+"sources":["https://satisfactory.wiki.gg/wiki/Save_files","https://satisfactory.wiki.gg/wiki/Dedicated_servers"]}

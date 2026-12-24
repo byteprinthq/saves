@@ -1,0 +1,5 @@
+{"id":"valheim","game":"Valheim","invocation":"valheim_server","shape":"files","roots":[".config/unity3d/IronGate/Valheim/worlds_local"],
+"main":["fwl"],"with":["fwl","db","fwl.old","db.old"],
+"active":[{"var":"WORLD"}],
+"wipes":[{"id":"all"}],"keeps":["settings","admins","bans","characters"],"notes":["no_warn"],"create":true,
+"sources":["https://valheimgame.com/support/a-guide-to-dedicated-servers/"]}

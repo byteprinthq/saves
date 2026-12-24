@@ -1,0 +1,4 @@
+{"id":"vrising","game":"V Rising","invocation":"VRisingServer","shape":"folders","roots":["save-data/Saves/v4"],
+"active":[{"var":"SAVE_NAME"},{"file":"save-data/Settings/ServerHostSettings.json","format":"json","key":"SaveName"}],
+"wipes":[{"id":"all"}],"keeps":["settings","admins","bans"],"notes":["no_warn"],"create":true,
+"sources":["https://github.com/StunlockStudios/vrising-dedicated-server-instructions"]}

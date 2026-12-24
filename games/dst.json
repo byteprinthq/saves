@@ -1,0 +1,4 @@
+{"id":"dst","game":"Don't Starve Together","invocation":"dontstarve_dedicated_server","shape":"fixed","paths":["DoNotStarveTogether/config/server/Master/save","DoNotStarveTogether/config/server/Caves/save"],
+"save":["c_save()"],"warn":"c_announce(\"{text}\")","escape":"lua",
+"wipes":[{"id":"all"},{"id":"surface","only":["DoNotStarveTogether/config/server/Master/save"]},{"id":"caves","only":["DoNotStarveTogether/config/server/Caves/save"]}],"keeps":["settings","admins","bans","mods"],"notes":["dst_paths"],
+"sources":["https://dontstarve.wiki.gg/wiki/Console/Don%27t_Starve_Together_Commands"]}

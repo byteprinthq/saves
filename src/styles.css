@@ -1,0 +1,333 @@
+@layer components {
+    .savex-page {
+        --savex-quiet: color-mix(in oklab, var(--foreground) 68%, var(--background));
+        display: grid;
+        gap: 1rem;
+        min-width: 0;
+        padding-bottom: 2rem;
+    }
+    .savex-page > *,
+    .savex-form > * {
+        min-width: 0;
+    }
+    .savex-wait {
+        display: flex;
+        justify-content: center;
+        padding-block: 4rem;
+    }
+    .savex-box,
+    .savex-ghost {
+        min-width: 0;
+        padding: 1.1rem 1.25rem;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        background: var(--card);
+        color: var(--card-foreground);
+    }
+    /* The shape of the page while it is read, so that nothing jumps. */
+    .savex-ghost {
+        height: 13rem;
+        animation: savex-breathe 1.2s ease-in-out infinite alternate;
+    }
+    .savex-ghost-head {
+        height: 8.5rem;
+        margin-bottom: 1rem;
+    }
+    @keyframes savex-breathe {
+        to {
+            opacity: 0.55;
+        }
+    }
+    .savex-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+    }
+    .savex-row > div:first-child,
+    .savex-row > p {
+        flex: 1 1 14rem;
+        min-width: 0;
+    }
+    .savex-quiet {
+        color: color-mix(in oklab, var(--foreground) 68%, var(--background));
+        font-size: 0.875rem;
+        overflow-wrap: anywhere;
+    }
+    .savex-game,
+    .savex-save-name {
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+    .savex-section h2,
+    .savex-empty h2 {
+        font-size: 1.0625rem;
+        font-weight: 600;
+    }
+    .savex-empty {
+        display: grid;
+        justify-items: center;
+        gap: 0.5rem;
+        padding-block: 2.5rem;
+        text-align: center;
+    }
+    .savex-path {
+        font-family: ui-monospace, monospace;
+        font-size: 0.8125rem;
+        overflow-wrap: anywhere;
+    }
+    .savex-path + span {
+        flex: none;
+        white-space: nowrap;
+    }
+    .savex-size {
+        margin-inline-start: 0.75rem;
+        white-space: nowrap;
+    }
+    .savex-state {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.75rem;
+        font-size: 0.875rem;
+    }
+    .savex-dot {
+        flex: none;
+        width: 0.5rem;
+        height: 0.5rem;
+        margin-inline-end: -0.25rem;
+        border-radius: 50%;
+        background: var(--muted-foreground);
+    }
+    .savex-dot-on {
+        background: var(--success);
+    }
+    .savex-note,
+    .savex-alarm {
+        padding: 0.7rem 0.9rem;
+        border: 1px solid color-mix(in oklab, var(--warning) 55%, var(--border));
+        border-radius: 0.6rem;
+        font-size: 0.9375rem;
+        overflow-wrap: anywhere;
+    }
+    .savex-alarm,
+    .savex-outcome-bad {
+        border-color: var(--destructive);
+    }
+    .savex-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+        gap: 0.9rem;
+    }
+    .savex-save {
+        display: grid;
+        align-content: start;
+        gap: 0.9rem;
+        transition: border-color 160ms ease-out;
+    }
+    .savex-save-active {
+        border-color: var(--primary);
+        box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .savex-save-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+    }
+    .savex-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.75rem;
+        font-variant-numeric: tabular-nums;
+    }
+    .savex-facts dt {
+        color: color-mix(in oklab, var(--foreground) 68%, var(--background));
+        font-size: 0.8125rem;
+    }
+    .savex-facts dd {
+        font-weight: 500;
+    }
+    .savex-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .savex-actions button,
+    .savex-link {
+        min-height: 2.5rem;
+        transition:
+            transform 140ms ease-out,
+            opacity 140ms ease-out;
+    }
+    .savex-actions button:active:not(:disabled) {
+        transform: scale(0.97);
+    }
+    .savex-link {
+        display: inline-flex;
+        align-items: center;
+        color: var(--primary);
+        font-weight: 600;
+    }
+    .savex-section {
+        display: grid;
+        gap: 0.6rem;
+    }
+    .savex-rows > li {
+        padding-block: 0.75rem;
+        border-top: 1px solid var(--border);
+    }
+    .savex-track {
+        height: 0.4rem;
+        margin-block: 0.6rem 0.25rem;
+        overflow: hidden;
+        border-radius: 1rem;
+        background: color-mix(in oklab, var(--foreground) 12%, transparent);
+    }
+    .savex-track span {
+        display: block;
+        height: 100%;
+        background: var(--primary);
+        transform-origin: left;
+        transition: transform 200ms ease-out;
+    }
+    [dir='rtl'] .savex-track span {
+        transform-origin: right;
+    }
+    .savex-form,
+    .savex-field {
+        display: grid;
+        gap: 0.8rem;
+    }
+    .savex-field {
+        gap: 0.3rem;
+        align-content: start;
+    }
+    .savex-field > label,
+    .savex-form legend,
+    .savex-goes h3 {
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+    .savex-field small {
+        color: color-mix(in oklab, var(--foreground) 68%, var(--background));
+    }
+    .savex-two {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        gap: 0.8rem;
+    }
+    .savex-file {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        min-height: 2.75rem;
+        max-width: 100%;
+        padding: 0.65rem 0.85rem;
+        border: 1px dashed var(--border);
+        border-radius: 0.6rem;
+        font-size: 0.875rem;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+        transition: border-color 140ms ease-out;
+    }
+    .savex-file:hover {
+        border-color: var(--muted-foreground);
+    }
+    .savex-file-set {
+        border: 1px solid var(--primary);
+    }
+    .savex-file:has(:focus-visible) {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+    .savex-file:has(:disabled) {
+        opacity: 0.6;
+        cursor: default;
+    }
+    .savex-file input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: inherit;
+    }
+    .savex-degrees {
+        display: grid;
+        gap: 0.5rem;
+    }
+    .savex-degree {
+        display: grid;
+        padding: 0.7rem 0.9rem;
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        cursor: pointer;
+        transition: border-color 140ms ease-out;
+    }
+    .savex-degree-on,
+    .savex-minute-on {
+        border-color: var(--primary);
+        box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .savex-degree:focus-within,
+    .savex-minute:focus-within {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+    .savex-minutes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .savex-minutes legend {
+        width: 100%;
+        margin-bottom: 0.4rem;
+    }
+    .savex-minute {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.5rem;
+        padding-inline: 0.8rem;
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        cursor: pointer;
+    }
+    .savex-goes ul {
+        max-height: 14rem;
+        margin-block: 0.35rem;
+        overflow-y: auto;
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+    }
+    .savex-goes li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.4rem 0.75rem;
+        font-variant-numeric: tabular-nums;
+    }
+    .savex-goes li + li {
+        border-top: 1px solid var(--border);
+    }
+    .savex-sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .savex-page *,
+        .savex-form * {
+            transition: none !important;
+            animation: none !important;
+        }
+    }
+}

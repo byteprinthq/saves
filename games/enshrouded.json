@@ -1,0 +1,3 @@
+{"id":"enshrouded","game":"Enshrouded","invocation":"enshrouded_server","shape":"fixed","paths":["savegame"],
+"wipes":[{"id":"all"}],"keeps":["settings","admins","bans"],"notes":["no_warn"],
+"sources":["https://github.com/pelican-eggs/games-steamcmd/tree/main/enshrouded"]}

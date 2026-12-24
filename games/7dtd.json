@@ -1,0 +1,5 @@
+{"id":"7dtd","game":"7 Days to Die","invocation":"7DaysToDieServer","shape":"nested","roots":[".local/share/7DaysToDie/Saves"],
+"active":[{"file":"serverconfig.xml","format":"xml","key":["GameWorld","GameName"]}],
+"save":["saveworld"],"warn":"say \"{text}\"",
+"wipes":[{"id":"all"}],"keeps":["settings","admins","bans","maps"],"notes":["7dtd_paths"],"create":true,
+"sources":["https://github.com/pelican-eggs/games-steamcmd/tree/main/7_days_to_die"]}

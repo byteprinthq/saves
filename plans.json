@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "games": ["palworld", "valheim", "terraria", "7dtd", "satisfactory", "factorio", "enshrouded", "vrising", "conan", "dst", "dayz", "unturned"],
+  "closing": "stays",
+  "limits": {
+    "saves": { "type": "number", "min": 0, "max": 100, "default": 0, "none": 0, "unit": "" },
+    "upload": { "type": "number", "min": 0, "max": 100000, "default": 0, "none": 0, "unit": "MB" },
+    "download": { "type": "switch", "default": true },
+    "planned": { "type": "number", "min": 0, "max": 10, "default": 2, "unit": "" }
+  }
+}

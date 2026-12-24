@@ -1,0 +1,44 @@
+# A tag such as v1.2.0 makes a release with the .byp file, which byp install takes from there.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+env:
+  BYP: v0.3.1
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Get byp
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download "$BYP" --repo byteprinthq/byteprint --pattern byp-linux-x86_64 --pattern SHA256SUMS --dir "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP" && grep ' byp-linux-x86_64$' SHA256SUMS | sha256sum --check
+          install -D byp-linux-x86_64 "$RUNNER_TEMP/bin/byp" && echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: The tag is the version
+        run: test "${GITHUB_REF_NAME#v}" = "$(jq -r .version extension.json)"
+      - run: node scripts/words.mjs
+      - run: byp validate
+      - run: byp package
+      - name: The page of the release
+        run: |
+          at="https://github.com/$GITHUB_REPOSITORY"
+          {
+            jq -r .description extension.json
+            [ ! -f art/page.webp ] || printf '\n![%s](%s/raw/%s/art/page.webp)\n' "$(jq -r .name extension.json)" "$at" "$GITHUB_REF_NAME"
+            printf '\n## Install\n\n    byp install %s\n' "$at"
+            printf '\nYou need Pterodactyl v2 and [byp](https://github.com/byteprinthq/byteprint). Without byp: download the `.pteroext` file below and upload it in the admin area under Extensions.\n'
+            printf '\n## What is in %s\n\n' "${GITHUB_REF_NAME#v}"
+            awk -v want="## ${GITHUB_REF_NAME#v}" '$0 == want || index($0, want " ") == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md | sed '/./,$!d'
+            printf '\n## More\n\n[Every feature in pictures, settings, limits](%s#readme)\n' "$at"
+          } > "$RUNNER_TEMP/notes.md"
+      - name: Release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for f in *.byp; do [ -f "${f%.byp}.pteroext" ] || cp "$f" "${f%.byp}.pteroext"; done
+          gh release create "$GITHUB_REF_NAME" ./*.byp ./*.pteroext --title "$(jq -r .name extension.json) ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md"
