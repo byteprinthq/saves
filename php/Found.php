@@ -46,7 +46,7 @@ final class Found
             $pairs = [];
             foreach ($profile['with'] as $ending) {
                 if (in_array("$mains[0].$ending", $files, true)) {
-                    $pairs[] = ["$mains[0].$ending", "$root/$name.$ending"];
+                    $pairs[] = ["$mains[0].$ending", Shelf::below($root, "$name.$ending")];
                 }
             }
 
@@ -96,6 +96,6 @@ final class Found
             }
         }
 
-        return [[$folder, "$root/$name"]];
+        return [[$folder, Shelf::below($root, $name)]];
     }
 }

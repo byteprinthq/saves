@@ -23,7 +23,7 @@ final class Closed
     public static function check(mixed ...$parts): void
     {
         $path = self::clean(...$parts);
-        abort_if($path === Names::FOLDER || str_starts_with($path, Names::FOLDER.'/'), 403, (string) trans('ext-saves::settings.closed'));
+        abort_if($path === Names::FOLDER || str_starts_with($path, Names::FOLDER.'/'), 403, (string) trans('ext-saves::settings.closed', [], request()->user()?->language));
     }
 
     /** A download is a signed address, which the panel makes without asking any of the actions. */

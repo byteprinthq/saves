@@ -8,5 +8,5 @@ own=""; [ "$2" = own ] && own="-e SAVEX=$src"
 trap 'docker exec "$box" $p/bench.php down || echo "The pretended server is still there"' EXIT
 docker exec $own "$box" $p/units.php || bad=1
 docker exec "$box" $p/bench.php up || { echo "NOT RUN: no pretended server"; exit 1; }
-for t in zone run ask audit; do echo "== $t"; docker exec $own "$box" $p/$t.php || bad=1; done
+for t in zone run ask audit tshock; do echo "== $t"; docker exec $own "$box" $p/$t.php || bad=1; done
 exit $bad

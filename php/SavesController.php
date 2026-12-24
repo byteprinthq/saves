@@ -59,7 +59,7 @@ final class SavesController
                     'id' => $profile['id'], 'game' => $profile['game'], 'shape' => $profile['shape'], 'notes' => $profile['notes'], 'keeps' => $profile['keeps'],
                     'wipes' => array_column($profile['wipes'], 'id'), 'create' => $profile['shape'] === 'fixed' || ($profile['create'] && $setting !== null),
                     'switch' => $profile['shape'] === 'fixed' || $setting !== null, 'warns' => $profile['warn'] !== null, 'live' => $profile['live'],
-                    'root' => $profile['shape'] === 'fixed' ? implode(', ', $profile['paths']) : $jobs->root(),
+                    'root' => $profile['shape'] === 'fixed' ? implode(', ', $profile['paths']) : ($jobs->root() ?: '/'),
                     'ending' => $profile['main'][0] ?? null,
                 ],
                 'own' => $jobs->own->custom,
@@ -117,7 +117,7 @@ final class SavesController
             foreach (Shelf::content($save, $jobs->files) as $path => [$size]) {
                 $path = (string) $path;
                 $head = $jobs->profile['shape'] === 'folders' || $jobs->profile['shape'] === 'nested'
-                    ? "$root/$input[name]".substr($path, strlen($save['paths'][0]))
+                    ? Shelf::below($root, $input['name']).substr($path, strlen($save['paths'][0]))
                     : Shelf::renamed($jobs->profile, $save, $path, $input['name'], $root);
                 $copy[] = [$path, $head, $size];
             }
@@ -125,7 +125,7 @@ final class SavesController
             // The first folder on the way to the copy that is not there yet.
             $own = null;
             if ($jobs->profile['shape'] !== 'files') {
-                $goal = $jobs->profile['shape'] === 'fixed' ? Names::SHELF."/$input[name]" : "$root/$input[name]";
+                $goal = $jobs->profile['shape'] === 'fixed' ? Names::SHELF."/$input[name]" : Shelf::below($root, $input['name']);
                 for ($parts = explode('/', $goal), $n = 1; $n <= count($parts) && $own === null; $n++) {
                     $own = $jobs->files->facts($way = implode('/', array_slice($parts, 0, $n))) === null ? $way : null;
                 }
@@ -330,8 +330,8 @@ final class SavesController
             // Factorio's saves are zip files themselves: they go in as they are.
             $single = array_values(array_filter($jobs->profile['main'], fn (string $ending): bool => str_ends_with(strtolower($input['file']), '.'.strtolower($ending))));
             if ($single !== []) {
-                return $this->begin($request, $jobs, 'import', $input['name'], ['move'], ['phases' => [[[$from, "$root/$input[name].$single[0]"]]], 'phase' => 0, 'to' => $input['name'], 'sent' => $input['folder'],
-                    'made' => ["$root/$input[name].$single[0]" => Half::mark(['' => [$facts['size'], $facts['changed']]])]], false, []);
+                return $this->begin($request, $jobs, 'import', $input['name'], ['move'], ['phases' => [[[$from, $goal = Shelf::below($root, "$input[name].$single[0]")]]], 'phase' => 0, 'to' => $input['name'], 'sent' => $input['folder'],
+                    'made' => [$goal => Half::mark(['' => [$facts['size'], $facts['changed']]])]], false, []);
             }
             throw_unless($archive, Refused::class, 'kind');
 
@@ -478,7 +478,7 @@ final class SavesController
             'own' => ['nullable', 'array:name,shape,folder,ending,variable,save,warn'],
             'own.name' => ['required_with:own', 'string', 'max:40', 'not_regex:/[\x00-\x1f\x7f<>]/'],
             'own.shape' => ['required_with:own', Rule::in(['folders', 'files', 'fixed'])],
-            'own.folder' => ['required_with:own', 'string', 'max:200', fn (string $field, mixed $value, Closure $fail) => Names::path((string) $value) ?: $fail((string) trans('ext-saves::ui.stops.path'))],
+            'own.folder' => ['required_with:own', 'string', 'max:200', fn (string $field, mixed $value, Closure $fail) => Names::path((string) $value) ?: $fail((string) trans('ext-saves::ui.stops.path', [], request()->user()?->language))],
             'own.ending' => ['required_if:own.shape,files', 'nullable', 'string', 'regex:/^[A-Za-z0-9]{1,10}(\.[A-Za-z0-9]{1,10})?$/D'],
             'own.variable' => ['nullable', 'string', 'regex:/^[A-Z_][A-Z0-9_]{0,60}$/D'],
             'own.save' => ['nullable', 'string', 'max:100', 'not_regex:/[\x00-\x1f\x7f]/'],

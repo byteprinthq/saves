@@ -16,12 +16,18 @@ final class Shelf
     public static function root(array $profile, Files $files): string
     {
         foreach ($profile['roots'] as $root) {
-            if ($root !== '' && ($files->facts($root)['folder'] ?? false)) {
+            if ($root === '' || ($files->facts($root)['folder'] ?? false)) {
                 return $root;
             }
         }
 
         return $profile['roots'][0];
+    }
+
+    /** A name below a folder of saves. The folder of the server itself is ''. */
+    public static function below(string $root, string $name): string
+    {
+        return $root === '' ? $name : "$root/$name";
     }
 
     /**
@@ -56,7 +62,7 @@ final class Shelf
                         $paths = [];
                         foreach ($profile['with'] as $with) {
                             if (isset($in["$name.$with"]) && ! $in["$name.$with"]['folder']) {
-                                $paths[] = "$root/$name.$with";
+                                $paths[] = self::below($root, "$name.$with");
                             }
                         }
                         $add($name, $root, $paths);
@@ -71,13 +77,13 @@ final class Shelf
                 continue;
             }
             if ($profile['shape'] === 'folders') {
-                $add((string) $folder, $root, ["$root/$folder"]);
+                $add((string) $folder, $root, [self::below($root, (string) $folder)]);
 
                 continue;
             }
-            foreach ($files->in("$root/$folder") as $second => $two) {
+            foreach ($files->in(self::below($root, (string) $folder)) as $second => $two) {
                 if ($two['folder'] && ! str_starts_with((string) $second, '.')) {
-                    $add("$folder/$second", $root, ["$root/$folder/$second"]);
+                    $add("$folder/$second", $root, [self::below($root, "$folder/$second")]);
                 }
             }
         }
@@ -133,9 +139,9 @@ final class Shelf
         if ($profile['shape'] === 'files') {
             $file = basename($path);
 
-            return "$root/$name".substr($file, strlen(basename($save['name'])));
+            return self::below($root, $name.substr($file, strlen(basename($save['name']))));
         }
 
-        return "$root/$name";
+        return self::below($root, $name);
     }
 }

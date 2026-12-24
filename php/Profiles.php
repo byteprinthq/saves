@@ -69,8 +69,13 @@ final class Profiles
             return self::custom($own->custom);
         }
         $id = $own?->game ?? self::detect((string) $server->startup);
+        $profile = $id === null ? null : (self::all()[$id] ?? null);
+        // TShock writes its worlds into the folder of the server itself, unless somebody made the folder the plain server uses.
+        if ($id === 'terraria' && preg_match('~TShock~i', (string) $server->startup)) {
+            $profile['roots'][] = '';
+        }
 
-        return $id === null ? null : (self::all()[$id] ?? null);
+        return $profile;
     }
 
     /**

@@ -120,7 +120,7 @@ final class Jobs
                 }
             }
             if ($setting['spec']['path'] ?? false) {
-                $folder = str_contains($old[0], '/') ? dirname($old[0]) : '/home/container/'.$this->root();
+                $folder = str_contains($old[0], '/') ? dirname($old[0]) : rtrim('/home/container/'.$this->root(), '/');
                 $new = ["$folder/$new[0]"];
             }
         }
@@ -165,8 +165,8 @@ final class Jobs
         throw_if(isset($this->saves()[$name]) || ($this->own->label === $name && $this->profile['shape'] === 'fixed'), Refused::class, 'taken', $name);
         $goal = match ($this->profile['shape']) {
             'fixed' => Names::SHELF."/$name",
-            'files' => $this->root()."/$name.".$this->profile['main'][0],
-            default => $this->root()."/$name",
+            'files' => Shelf::below($this->root(), "$name.".$this->profile['main'][0]),
+            default => Shelf::below($this->root(), $name),
         };
         throw_if($this->files->facts($goal) !== null, Refused::class, 'taken', $name);
     }

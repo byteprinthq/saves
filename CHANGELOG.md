@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Terraria with TShock: worlds in the folder of the server are found, copied, renamed and deleted
+- The sentence about the closed folder is in the language of the person
+
 ## 1.0.0
 
 - Saves of thirteen games, and games you describe yourself
