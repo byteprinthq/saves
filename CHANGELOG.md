@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3
+
+- A Rust, ARK or Project Zomboid server showed a link to tools that are not installed; now the link stands only when they are there
+- With the extension Factorio installed, a Factorio server has a link to its page; what Factorio keeps in .factorio is never taken for a save
+- The README says which tables stay when it is removed, and how to delete them
+- The heading Terraria and tModLoader is now in your language
+
 ## 1.0.2
 
 - Every page of the panel starts faster: the addresses of Saves are only read when somebody asks for them

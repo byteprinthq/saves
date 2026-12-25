@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run.sh <panel> [own]: all tests on a test panel of this computer, with a pretended game server of their own that goes away again.
 cd "$(dirname "$0")/.."; export MSYS_NO_PATHCONV=1; [ -n "$1" ] || { echo "usage: run.sh <panel>"; exit 2; }; box=$1-panel-1; bad=0
-src=$(docker exec "$box" mktemp -d /tmp/saves-src.XXXXXX) || exit 2; p="timeout 900 php $src/tests"
+src=$(docker exec "$box" mktemp -d /tmp/saves-src.XXXXXX) || exit 2; p="timeout ${LIMIT:-900} php $src/tests"  # LIMIT=2400 on a busy machine: the audit moves 20,000 files
 tar --exclude=./node_modules --exclude=./.git --exclude=./dist --exclude=./art --exclude=./.dev --exclude='./*.byp' -cf - . | docker exec -i "$box" tar -C "$src" -xf - || exit 2
 # "own" as the second word: the code of this folder is tested inside the test processes, not the installed one.
 own=""; [ "$2" = own ] && own="-e SAVEX=$src"

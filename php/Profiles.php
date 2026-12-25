@@ -14,6 +14,7 @@ final class Profiles
         'rust' => ['invocation' => 'RustDedicated', 'game' => 'Rust', 'extension' => 'rusttools'],
         'ark' => ['invocation' => 'ShooterGameServer|ArkAscendedServer', 'game' => 'ARK', 'extension' => 'arktools'],
         'zomboid' => ['invocation' => 'ProjectZomboid|start-server\.sh .*-servername', 'game' => 'Project Zomboid', 'extension' => 'zomboidtools'],
+        'factorio' => ['invocation' => 'bin/x64/factorio\b.*--start-server', 'game' => 'Factorio', 'extension' => 'factorio'],
     ];
 
     /** @var array<string, array<string, mixed>>|null */
@@ -38,6 +39,16 @@ final class Profiles
     {
         return $one + ['roots' => [''], 'main' => [], 'with' => [], 'paths' => [], 'marker' => null, 'active' => [], 'save' => [], 'warn' => null, 'escape' => null, 'spaces' => null,
             'wipes' => [['id' => 'all']], 'keeps' => [], 'notes' => [], 'create' => false, 'version' => null, 'live' => false, 'custom' => false, 'invocation' => ''];
+    }
+
+    /**
+     * The name of a game as a heading. Names stay as they are in every language, but for the one that joins two with a word.
+     *
+     * @param  array<string, mixed>  $profile
+     */
+    public static function name(array $profile): string
+    {
+        return $profile['id'] === 'terraria' ? (string) trans('ext-saves::ui.terraria_game', [], request()->user()?->language) : $profile['game'];
     }
 
     public static function detect(string $invocation): ?string

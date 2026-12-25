@@ -20,6 +20,7 @@ return [
     'degree_legend' => '清除内容',
     'goes' => '以下内容将被移走',
     'stays' => '保留：:list。',
+    'terraria_game' => 'Terraria 和 tModLoader',
     'game' => '游戏',
     'game_auto' => '根据启动命令识别',
     'game_own' => '自定义游戏',

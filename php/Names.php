@@ -25,6 +25,6 @@ final class Names
     public static function path(string $path): bool
     {
         return $path !== '' && strlen($path) <= 200 && preg_match('~[\\\\\x00-\x1f\x7f*?]|^/|/$|//|(^|/)\.{1,2}(/|$)~', $path) !== 1
-            && ! preg_match('~^(\.saves|'.self::SHELF.'|\.trash|\.worlds|\.rusttools)(/|$)~i', $path);
+            && ! preg_match('~^(\.saves|'.self::SHELF.'|\.trash|\.worlds|\.rusttools|\.factorio)(/|$)~i', $path);
     }
 }

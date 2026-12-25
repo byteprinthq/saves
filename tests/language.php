@@ -41,6 +41,17 @@ foreach ($cases as $what => [$method, $path, $body]) {
     $wrong += $right ? 0 : 1;
     echo $right ? 'right' : 'WRONG', " $what: en \"$en\" | ar \"$ar\" | de \"$de\"\n";
 }
+// The one name of a game with a word in it.
+foreach (['en' => ' and ', 'ar' => ' و ', 'de' => ' und ', 'fr' => ' et ', 'es' => ' y ', 'ru' => ' и ', 'zh-Hans' => ' 和 '] as $language => $word) {
+    $request = Illuminate\Http\Request::create('/');
+    $app->instance('request', $request);
+    // Set after the request is bound: binding it puts the guard's user back.
+    $request->setUserResolver(fn () => (clone $admin)->forceFill(['language' => $language]));
+    $name = method_exists(Saves\Profiles::class, 'name') ? Saves\Profiles::name(Saves\Profiles::all()['terraria']) : Saves\Profiles::all()['terraria']['game'];
+    $right = $name === "Terraria{$word}tModLoader";
+    $wrong += $right ? 0 : 1;
+    echo $right ? 'right' : 'WRONG', " the name of Terraria in $language: \"$name\"\n";
+}
 Illuminate\Support\Facades\DB::rollBack();
-echo count($cases), " asked, $wrong wrong\n";
+echo count($cases) + 7, " asked, $wrong wrong\n";
 exit($wrong === 0 ? 0 : 1);

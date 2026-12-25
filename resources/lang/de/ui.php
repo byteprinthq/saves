@@ -20,6 +20,7 @@ return [
     'degree_legend' => 'Was zurückgesetzt wird',
     'goes' => 'Genau das wird weggeräumt',
     'stays' => 'Bleibt: :list.',
+    'terraria_game' => 'Terraria und tModLoader',
     'game' => 'Spiel',
     'game_auto' => 'Am Startbefehl erkennen',
     'game_own' => 'Ein eigenes Spiel',

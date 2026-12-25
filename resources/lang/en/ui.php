@@ -20,6 +20,7 @@ return [
     'degree_legend' => 'What to wipe',
     'goes' => 'Exactly this is moved away',
     'stays' => 'Stays: :list.',
+    'terraria_game' => 'Terraria and tModLoader',
     'game' => 'Game',
     'game_auto' => 'Recognise it from the start command',
     'game_own' => 'A game of my own',

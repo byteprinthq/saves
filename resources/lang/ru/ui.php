@@ -20,6 +20,7 @@ return [
     'degree_legend' => 'Что стереть',
     'goes' => 'Будет убрано ровно это',
     'stays' => 'Остаётся: :list.',
+    'terraria_game' => 'Terraria и tModLoader',
     'game' => 'Игра',
     'game_auto' => 'Определить по команде запуска',
     'game_own' => 'Своя игра',

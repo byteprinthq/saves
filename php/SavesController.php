@@ -38,6 +38,9 @@ final class SavesController
             $jobs = new Jobs($server);
             $profile = $jobs->profile;
             $elsewhere = $jobs->own->custom === null && $jobs->own->game === null ? Profiles::elsewhere((string) $server->startup) : null;
+            if ($elsewhere === 'factorio' && $this->page_of('factorio') === null) {
+                $elsewhere = null;
+            }
             $days = Rules::number('days');
             $saves = [];
             $setting = $profile === null ? null : $jobs->setting();
@@ -56,14 +59,14 @@ final class SavesController
 
             return [
                 'profile' => $profile === null ? null : [
-                    'id' => $profile['id'], 'game' => $profile['game'], 'shape' => $profile['shape'], 'notes' => $profile['notes'], 'keeps' => $profile['keeps'],
+                    'id' => $profile['id'], 'game' => Profiles::name($profile), 'shape' => $profile['shape'], 'notes' => $profile['notes'], 'keeps' => $profile['keeps'],
                     'wipes' => array_column($profile['wipes'], 'id'), 'create' => $profile['shape'] === 'fixed' || ($profile['create'] && $setting !== null),
                     'switch' => $profile['shape'] === 'fixed' || $setting !== null, 'warns' => $profile['warn'] !== null, 'live' => $profile['live'],
                     'root' => $profile['shape'] === 'fixed' ? implode(', ', $profile['paths']) : ($jobs->root() ?: '/'),
                     'ending' => $profile['main'][0] ?? null,
                 ],
                 'own' => $jobs->own->custom,
-                'games' => array_values(array_map(fn (array $one): array => ['id' => $one['id'], 'game' => $one['game']], Profiles::all())),
+                'games' => array_values(array_map(fn (array $one): array => ['id' => $one['id'], 'game' => Profiles::name($one)], Profiles::all())),
                 'elsewhere' => $elsewhere === null ? null : ['game' => Profiles::ELSEWHERE[$elsewhere]['game'], 'page' => $this->page_of(Profiles::ELSEWHERE[$elsewhere]['extension'])],
                 'picked' => $setting['value'] ?? null,
                 'state' => $jobs->state(),
@@ -611,11 +614,11 @@ final class SavesController
 
     private function page_of(string $extension): ?string
     {
-        if (! Extensions::enabled($extension)) {
+        if (! Extensions::isAvailable($extension)) {
             return null;
         }
 
-        return ['rusttools' => 'rust', 'arktools' => 'ark', 'zomboidtools' => 'zomboid'][$extension] ?? null;
+        return ['rusttools' => 'rust', 'arktools' => 'ark', 'zomboidtools' => 'zomboid', 'factorio' => 'factorio'][$extension] ?? null;
     }
 
     private function largest(Server $server): int

@@ -20,6 +20,7 @@ return [
     'degree_legend' => 'Ce qu’il faut effacer',
     'goes' => 'Voici exactement ce qui est retiré',
     'stays' => 'Reste : :list.',
+    'terraria_game' => 'Terraria et tModLoader',
     'game' => 'Jeu',
     'game_auto' => 'Reconnaître d’après la commande de démarrage',
     'game_own' => 'Un jeu à moi',

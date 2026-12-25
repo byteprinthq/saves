@@ -49,6 +49,8 @@ foreach (['./PalServer.sh -port=8211' => 'palworld', './valheim_server.x86_64 -w
     $is("recognised: $line", $want, Profiles::detect($line));
 }
 $is('rust is elsewhere', 'rust', Profiles::elsewhere('./RustDedicated -batchmode'));
+$is('factorio has a page of its own', 'factorio', Profiles::elsewhere('./bin/x64/factorio --port 34197 --start-server saves/world.zip'));
+$is('nothing is kept in the folder of Factorio', false, \Saves\Names::path('.factorio/job.sh'));
 
 $ini = "[x]\r\n; DedicatedServerName=old\r\nDedicatedServerName=AAA\r\nOther = 1\r\n";
 $is('ini read', 'AAA', Setting::read('ini', $ini, 'DedicatedServerName'));
@@ -98,6 +100,27 @@ $GLOBALS['open'] = true;
 $is('the plan decides', [2, 50, false, 0], array_map(fn (string $key) => Allowed::limit($server, $key, $limits[$key]['default']), ['saves', 'upload', 'download', 'planned']));
 $GLOBALS['open'] = false;
 $is('closed', false, Allowed::open($server));
+
+// The link to another extension's page stands only where that extension is there and switched on.
+$real = Pterodactyl\Facades\Extensions::getFacadeRoot();
+Pterodactyl\Facades\Extensions::swap(new class
+{
+    public function enabled(): Illuminate\Support\Collection
+    {
+        return collect(['arktools' => true]);
+    }
+
+    public function isAvailable(string $id): bool
+    {
+        return $id === 'arktools';
+    }
+});
+$page = new ReflectionMethod(Saves\SavesController::class, 'page_of');
+$controller = (new ReflectionClass(Saves\SavesController::class))->newInstanceWithoutConstructor();
+foreach (['rusttools' => null, 'factorio' => null, 'arktools' => 'ark'] as $extension => $want) {
+    $is("the page of $extension", $want, $page->invoke($controller, $extension));
+}
+Pterodactyl\Facades\Extensions::swap($real);
 
 echo "$asked looked at, $wrong wrong\n";
 exit($wrong === 0 ? 0 : 1);

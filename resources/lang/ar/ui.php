@@ -20,6 +20,7 @@ return [
     'degree_legend' => 'ما الذي يُمسح',
     'goes' => 'هذا بالضبط ما سيُنقل جانبًا',
     'stays' => 'يبقى: :list.',
+    'terraria_game' => 'Terraria و tModLoader',
     'game' => 'اللعبة',
     'game_auto' => 'التعرّف عليها من أمر التشغيل',
     'game_own' => 'لعبة أعرّفها بنفسي',

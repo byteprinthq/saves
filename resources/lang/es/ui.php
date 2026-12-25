@@ -20,6 +20,7 @@ return [
     'degree_legend' => 'Qué borrar',
     'goes' => 'Exactamente esto se retira',
     'stays' => 'Se conserva: :list.',
+    'terraria_game' => 'Terraria y tModLoader',
     'game' => 'Juego',
     'game_auto' => 'Reconocerlo por el comando de inicio',
     'game_own' => 'Un juego propio',

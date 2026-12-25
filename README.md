@@ -153,8 +153,11 @@ Nothing.
     php artisan saves:forget
     byp remove saves
 
-The first command removes the safety copies, the plans and the history; your saves stay. It asks before it does. Its tables stay empty while
-the extension is installed, so that nothing fails until it is removed.
+The first command removes the safety copies, the plans and the history; your saves stay. It asks before it does. Without it they all stay.
+
+The four tables `savex_own`, `savex_jobs`, `savex_kept` and `savex_plans` stay in the panel's database after `byp remove`, empty if you ran the first
+command, and are used again after a new install. `DROP TABLE savex_plans, savex_kept, savex_jobs, savex_own;` and
+`DELETE FROM migrations WHERE migration LIKE '%savex%';` remove them.
 
 ## Build it yourself
 
