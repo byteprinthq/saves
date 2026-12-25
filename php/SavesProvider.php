@@ -25,7 +25,10 @@ final class SavesProvider extends ExtensionProvider
         $rights = ['view', 'switch', 'change', 'delete', 'download', 'plan'];
         $this->registerPermissions($say('rights'), array_combine($rights, array_map(fn (string $right): string => $say("right_$right"), $rights)));
         $this->registerSettings(new ExtensionSettingsDefinition($this->settings(), Rules::form()));
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         // After every other extension has started, so that ours stands in front.
         $this->app->booted(function (): void {
             foreach (Closed::ACTIONS as $action) {

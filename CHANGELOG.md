@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Every page of the panel starts faster: the addresses of Saves are only read when somebody asks for them
+
 ## 1.0.1
 
 - Terraria with TShock: worlds in the folder of the server are found, copied, renamed and deleted
