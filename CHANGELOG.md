@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5
+
+- Quieter in the background: nothing runs on the schedule of the panel while nothing is planned or waiting
+- What asks a node runs in the queue of the panel, no longer inside its schedule: a node that is slow holds up no schedule of a server, and one that does not answer is left alone for a while
+- Copying a save with 20,000 files needs far less memory, so it also gets through on a panel with many extensions, where it stopped halfway before
+
 ## 1.0.4
 
 - An archive of the whole server is made again when another extension keeps a closed folder there too, such as Trash or Switch Game; it was refused before

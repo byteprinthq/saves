@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Saves;
 
 use DateTimeImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Cache;
 use Pterodactyl\Contracts\Servers\SendsServerCommands;
 use Pterodactyl\Models\Server;
@@ -20,16 +21,48 @@ final class Clock
     /** Minutes before the hour from which the job exists. */
     private const int LOCK = 5;
 
+    /** Asked before anything runs: is a wipe planned within a day and its warnings, or is work going on? */
+    public static function waits(): bool
+    {
+        return (bool) rescue(fn (): bool => self::soon()->exists() || Job::query()->where('status', 'running')->exists(), false, false);
+    }
+
+    /** Inside the schedule: what looks at a server asks its node, so that goes to the queue. */
+    public static function minute(): void
+    {
+        Work::wake();
+        if (self::soon()->exists()) {
+            Round::dispatch('clock');
+        }
+    }
+
     public static function tick(): void
     {
         Work::wake();
-        foreach (Plan::query()->where('on', true)->where('next_at', '<=', now()->addMinutes(1441))->get() as $plan) {
+        self::plans();
+    }
+
+    private static function soon(): Builder
+    {
+        return Plan::query()->where('on', true)->where('next_at', '<=', now()->addMinutes(1441));
+    }
+
+    /** The nearest first. After $until no further server is looked at: what is left comes the next minute. */
+    public static function plans(float $until = INF): void
+    {
+        foreach (self::soon()->orderBy('next_at')->get() as $plan) {
+            if (microtime(true) > $until) {
+                return;
+            }
             try {
                 $server = $plan->server();
-                if ($server !== null) {
+                if ($server !== null && ! Round::leftOut($server->node_id)) {
                     Alone::on($server, fn () => self::look($plan->id));
                 }
             } catch (Throwable $problem) {
+                if (isset($server) && Round::noAnswer($problem)) {
+                    Round::leaveOut($server->node_id);
+                }
                 // One server's trouble does not keep the others waiting. A busy one is looked at again in a minute.
                 if (! $problem instanceof Refused) {
                     Files::note($problem);

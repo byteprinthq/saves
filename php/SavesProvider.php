@@ -38,8 +38,11 @@ final class SavesProvider extends ExtensionProvider
         Event::listen(RouteMatched::class, Closed::download(...));
         $this->registerCommands([ForgetCommand::class]);
         $this->registerSchedule(function (Schedule $schedule): void {
-            $schedule->call(Clock::tick(...))->everyMinute()->name('saves:clock')->withoutOverlapping(5);
-            $schedule->call(Cleaner::run(...))->hourly()->name('saves:clean')->withoutOverlapping(30);
+            // Only when something is planned or waits, and what asks a node in the queue.
+            $schedule->call(Clock::minute(...))->everyMinute()->name('saves:clock')->withoutOverlapping(5)->when(Clock::waits(...));
+            $schedule->call(function (): void {
+                Round::dispatch('clean');
+            })->hourlyAt(37)->name('saves:clean')->withoutOverlapping(30)->when(Cleaner::waits(...));
         });
     }
 }

@@ -44,6 +44,23 @@ final class Files
     /** @return array<string, array{size: int, changed: int, folder: bool}> name => facts, without links; empty when the folder is not there */
     public function in(string $folder): array
     {
+        return $this->each($folder, fn (array $file): array => ['size' => (int) ($file['size'] ?? 0), 'changed' => (int) strtotime((string) ($file['modified'] ?? '')), 'folder' => (bool) ($file['directory'] ?? false)]);
+    }
+
+    /** Only the names, for a sixth of the memory: a folder of 20,000 files is listed several times in one turn. @return array<string, true> */
+    public function names(string $folder): array
+    {
+        return $this->each($folder, fn (): bool => true);
+    }
+
+    /**
+     * @template T
+     *
+     * @param  callable(array<string, mixed>): T  $what
+     * @return array<string, T> by name, without links; empty when the folder is not there
+     */
+    private function each(string $folder, callable $what): array
+    {
         if ($folder !== '' && ! $this->there($folder)) {
             return [];
         }
@@ -75,7 +92,7 @@ final class Files
             }
             throw_if(++$seen > self::ENTRIES, Refused::class, 'crowded');
             if (! ($file['symlink'] ?? false)) {
-                $all[$file['name']] = ['size' => (int) ($file['size'] ?? 0), 'changed' => (int) strtotime((string) ($file['modified'] ?? '')), 'folder' => (bool) ($file['directory'] ?? false)];
+                $all[$file['name']] = $what($file);
             }
             if ($file['directory'] ?? false) {
                 $this->known[ltrim("$folder/$file[name]", '/')] = true;
@@ -159,7 +176,7 @@ final class Files
         $all = [];
         foreach ($paths as $path) {
             $folder = self::parent($path);
-            $all[$path] = isset(($known[$folder] ??= $this->in($folder))[basename($path)]);
+            $all[$path] = isset(($known[$folder] ??= $this->names($folder))[basename($path)]);
         }
 
         return $all;

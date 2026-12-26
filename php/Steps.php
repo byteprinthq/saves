@@ -307,7 +307,7 @@ final class Steps
         $at = (int) ($job->data['copied'] ?? 0);
         $lists = [];
         $list = function (string $folder) use (&$lists): array {
-            return $lists[$folder] ??= $this->files->in($folder);
+            return $lists[$folder] ??= $this->files->names($folder);
         };
         // Copies that a break left beside their originals go first.
         if (($left = array_keys(array_filter($this->files->are((array) ($job->data['beside'] ?? []))))) !== []) {
@@ -325,7 +325,7 @@ final class Steps
                 }
                 $folder = Files::parent($from);
                 $name = Files::copyName(basename($from), $list($folder));
-                $lists[$folder][$name] = [];
+                $lists[$folder][$name] = true;
                 $pairs[] = [$from, ($folder === '' ? '' : "$folder/").$name, $to];
             }
             if ($pairs !== []) {
@@ -342,7 +342,7 @@ final class Steps
                 $this->files->rename(array_map(fn (array $pair): array => [$pair[1], $pair[2]], $pairs));
                 foreach ($pairs as [, $beside, $to]) {
                     unset($lists[Files::parent($beside)][basename($beside)]);
-                    $lists[Files::parent($to)][basename($to)] = [];
+                    $lists[Files::parent($to)][basename($to)] = true;
                     $made[] = $to;
                 }
             }
@@ -351,7 +351,8 @@ final class Steps
             $job->save();
             $this->percent($job, 'copy', $at, count($todo));
         }
-        // The node says nothing about a file it could not move: looked at once, at the end of the turn.
+        // The node says nothing about a file it could not move: looked at once, at the end of the turn. The lists are not needed any more.
+        $lists = [];
         foreach ($this->files->are($made) as $path => $is) {
             throw_unless($is, Refused::class, 'lost', basename((string) $path));
         }
