@@ -31,8 +31,10 @@ jobs:
           {
             jq -r .description extension.json
             [ ! -f art/page.webp ] || printf '\n![%s](%s/raw/%s/art/page.webp)\n' "$(jq -r .name extension.json)" "$at" "$GITHUB_REF_NAME"
-            printf '\n## Install\n\n    byp install %s\n' "$at"
-            printf '\nYou need Pterodactyl v2 and [byp](https://github.com/byteprinthq/byteprint). Without byp: download the `.pteroext` file below and upload it in the admin area under Extensions.\n'
+            printf '\n## Install\n\n**In the panel.** Download the `.pteroext` file below. In the admin area open **Extensions**, press **Install**, choose the file and tick **Enable after install**. For an update do the same; the panel asks before it replaces the old one.\n'
+            printf '\n**With one press**, on our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area: it installs and updates all our extensions.\n'
+            printf '\n**With one line**, through our free tool [byp](https://github.com/byteprinthq/byteprint):\n\n    byp install %s\n' "$at"
+            printf '\nYou need Pterodactyl v2. What else an extension needs stands in its README.\n'
             printf '\n## What is in %s\n\n' "${GITHUB_REF_NAME#v}"
             awk -v want="## ${GITHUB_REF_NAME#v}" '$0 == want || index($0, want " ") == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md | sed '/./,$!d'
             printf '\n## More\n\n[Every feature in pictures, settings, limits](%s#readme)\n\nMade by [Zrzur](https://zrzur.com), a volunteer project.\n' "$at"
