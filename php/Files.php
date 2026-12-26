@@ -8,11 +8,13 @@ use Closure;
 use GuzzleHttp\Exception\ConnectException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Log;
+use Pterodactyl\Contracts\Files\ListsDirectories;
 use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
 use Pterodactyl\Facades\Daemon;
 use Pterodactyl\Models\Server;
 use Pterodactyl\Services\Daemon\DaemonConnection;
 use Pterodactyl\Services\Daemon\FilesClient;
+use Pterodactyl\Services\Extensions\ExtensionActionDecorators;
 use Throwable;
 
 /** The files of one server, through its node. Paths start at the folder of the server, without a slash in front. */
@@ -81,6 +83,32 @@ final class Files
         }
 
         return $all;
+    }
+
+    /**
+     * The names at the top of the server as its file manager shows them: without our folder, and without those other extensions close, which
+     * would refuse an archive with their folder in it. Listed our own way: the panel's runs out of memory in a folder with very many entries.
+     *
+     * @return list<string>
+     */
+    public function top(): array
+    {
+        $light = new class($this) implements ListsDirectories
+        {
+            public function __construct(private Files $files) {}
+
+            public function list(Server $server, string $directory = '/'): array
+            {
+                $all = [];
+                foreach ($this->files->in(trim($directory, '/')) as $name => $file) {
+                    $all[] = ['name' => (string) $name, 'size' => $file['size'], 'directory' => $file['folder'], 'file' => ! $file['folder'], 'symlink' => false];
+                }
+
+                return $all;
+            }
+        };
+
+        return array_column(app(ExtensionActionDecorators::class)->decorate(ListsDirectories::class, $light)->list($this->server), 'name');
     }
 
     /** The answer of the node as it is. The panel's own way checks every entry and dies at about 11,000 of them. */

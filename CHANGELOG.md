@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- An archive of the whole server is made again when another extension keeps a closed folder there too, such as Trash or Switch Game; it was refused before
+
 ## 1.0.3
 
 - A Rust, ARK or Project Zomboid server showed a link to tools that are not installed; now the link stands only when they are there

@@ -72,8 +72,7 @@ final class Closed
                     array_walk($files, fn (mixed $file) => Closed::check($root, $file));
                     // The whole server in one archive has the folder in it, so its files are named one by one.
                     if (array_any($files, fn (mixed $file): bool => Closed::clean($root, $file) === '')) {
-                        // Listed our own way: the panel's runs out of memory in a folder with very many entries.
-                        [$root, $files] = ['/', array_map(strval(...), array_keys((new \Saves\Files($server))->in('')))];
+                        [$root, $files] = ['/', (new \Saves\Files($server))->top()];
                     }
 
                     return $this->inner->compress($server, $root, $files);
