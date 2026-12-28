@@ -1,4 +1,4 @@
-// art/icon.svg becomes art/icon.png (512 px), which the panel, byp and GitHub show.
+// art/icon.svg becomes art/icon.png (512 px), which the panel, blx and GitHub show.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
 

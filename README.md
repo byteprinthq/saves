@@ -2,7 +2,7 @@
 
 The saves and worlds of game servers that keep one: see them, switch, copy, upload, download and wipe them, without knowing folders.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The saves of a server](art/page.webp)
 
@@ -97,15 +97,15 @@ places. Look at your list of saves before the first wipe: if your save is not in
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/saves/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/saves/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/saves
+    blx install https://github.com/bloxent/saves
 
 The panel's queue worker and its scheduler (cron) have to run.
 
@@ -136,7 +136,7 @@ Choosing or describing the game is for the owner and administrators only. Everyt
 
 ## With Plans
 
-[Plans](https://github.com/byteprinthq/plans) decides per game and egg where the page is open, how many saves a server may hold, how large an
+[Plans](https://github.com/bloxent/plans) decides per game and egg where the page is open, how many saves a server may hold, how large an
 upload may be, whether saves can be downloaded here and how many wipes can be planned. These are limits of this page, not of the files. Plans knows the
 games of the table above except Mindustry; with Plans installed, Mindustry and games you describe yourself follow what Plans says for unknown games.
 
@@ -160,24 +160,24 @@ Nothing.
 ## Remove it
 
     php artisan saves:forget
-    byp remove saves
+    blx remove saves
 
 The first command removes the safety copies, the plans and the history; your saves stay. It asks before it does. Without it they all stay.
 
-The four tables `savex_own`, `savex_jobs`, `savex_kept` and `savex_plans` stay in the panel's database after `byp remove`, empty if you ran the first
+The four tables `savex_own`, `savex_jobs`, `savex_kept` and `savex_plans` stay in the panel's database after `blx remove`, empty if you ran the first
 command, and are used again after a new install. `DROP TABLE savex_plans, savex_kept, savex_jobs, savex_own;` and
 `DELETE FROM migrations WHERE migration LIKE '%savex%';` remove them.
 
 ## Build it yourself
 
-    byp dev
+    blx dev
 
 `tests/run.sh <panel>` runs everything on a test panel: `units.php`, then on a pretended server `run.php`, `ask.php` and `audit.php`;
 `node tests/visible.mjs` checks who has the page.
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -191,3 +191,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.

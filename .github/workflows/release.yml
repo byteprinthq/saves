@@ -1,4 +1,4 @@
-# A tag such as v1.2.0 makes a release with the .byp file, which byp install takes from there.
+# A tag such as v1.2.0 makes a release with the .blx file, which blx install takes from there.
 name: Release
 on:
   push:
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 env:
-  BYP: v0.3.1
+  BLX: v0.7.0
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -14,17 +14,17 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 24 }
-      - name: Get byp
+      - name: Get blx
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release download "$BYP" --repo byteprinthq/byteprint --pattern byp-linux-x86_64 --pattern SHA256SUMS --dir "$RUNNER_TEMP"
-          cd "$RUNNER_TEMP" && grep ' byp-linux-x86_64$' SHA256SUMS | sha256sum --check
-          install -D byp-linux-x86_64 "$RUNNER_TEMP/bin/byp" && echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          gh release download "$BLX" --repo bloxent/bloxent --pattern blx-linux-x86_64 --pattern SHA256SUMS --dir "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP" && grep ' blx-linux-x86_64$' SHA256SUMS | sha256sum --check
+          install -D blx-linux-x86_64 "$RUNNER_TEMP/bin/blx" && echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: The tag is the version
         run: test "${GITHUB_REF_NAME#v}" = "$(jq -r .version extension.json)"
       - run: node scripts/words.mjs
-      - run: byp validate
-      - run: byp package
+      - run: blx validate
+      - run: blx package
       - name: The page of the release
         run: |
           at="https://github.com/$GITHUB_REPOSITORY"
@@ -32,8 +32,8 @@ jobs:
             jq -r .description extension.json
             [ ! -f art/page.webp ] || printf '\n![%s](%s/raw/%s/art/page.webp)\n' "$(jq -r .name extension.json)" "$at" "$GITHUB_REF_NAME"
             printf '\n## Install\n\n**In the panel.** Download the `.pteroext` file below. In the admin area open **Extensions**, press **Install**, choose the file and tick **Enable after install**. For an update do the same; the panel asks before it replaces the old one.\n'
-            printf '\n**With one press**, on our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area: it installs and updates all our extensions.\n'
-            printf '\n**With one line**, through our free tool [byp](https://github.com/byteprinthq/byteprint):\n\n    byp install %s\n' "$at"
+            printf '\n**With one press**, on our free page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area: it installs and updates all our extensions.\n'
+            printf '\n**With one line**, through our free tool [blx](https://github.com/bloxent/bloxent):\n\n    blx install %s\n' "$at"
             printf '\nYou need Pterodactyl v2. What else an extension needs stands in its README.\n'
             printf '\n## What is in %s\n\n' "${GITHUB_REF_NAME#v}"
             awk -v want="## ${GITHUB_REF_NAME#v}" '$0 == want || index($0, want " ") == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md | sed '/./,$!d'
@@ -42,5 +42,5 @@ jobs:
       - name: Release
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          for f in *.byp; do [ -f "${f%.byp}.pteroext" ] || cp "$f" "${f%.byp}.pteroext"; done
-          gh release create "$GITHUB_REF_NAME" ./*.byp ./*.pteroext --title "$(jq -r .name extension.json) ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md"
+          for f in *.blx; do cp "$f" "${f%.blx}.byp"; [ -f "${f%.blx}.pteroext" ] || cp "$f" "${f%.blx}.pteroext"; done
+          gh release create "$GITHUB_REF_NAME" ./*.blx ./*.byp ./*.pteroext --title "$(jq -r .name extension.json) ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md"

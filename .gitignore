@@ -1,6 +1,7 @@
 node_modules
 .kit
 .dev
+*.blx
 *.byp
 *.pteroext
 dist

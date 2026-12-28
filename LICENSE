@@ -1,5 +1,13 @@
 Required Notice: Copyright (c) 2026 Zrzur (https://zrzur.com)
 
+# Additional condition: our name stays visible
+
+This condition comes with the license below and is a condition of it.
+
+If you let others use the software, for example on a panel you run, the line "Bloxent by Zrzur" with its link to https://zrzur.com has to stay visible to them where the software shows it. You may match its colours to your panel, and it may stand once where several parts of the software would show it. You may not hide it, remove it, or put another name in its place.
+
+The software looks whether the name is there. Where it was removed or hidden, the extensions of Bloxent stop working until it is back. The panel, its servers and its files are not touched, and nothing is sent to us.
+
 # PolyForm Perimeter License 1.0.0
 
 <https://polyformproject.org/licenses/perimeter/1.0.0>
