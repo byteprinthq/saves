@@ -122,5 +122,9 @@ foreach (['rusttools' => null, 'factorio' => null, 'arktools' => 'ark'] as $exte
 }
 Pterodactyl\Facades\Extensions::swap($real);
 
+// The queue of a panel may take 128 MB, and with many extensions it holds 80 before it begins.
+exec(PHP_BINARY.' -d memory_limit=128M '.__DIR__.'/memory.php '.escapeshellarg(dirname((string) (new ReflectionClass(\Saves\Entries::class))->getFileName())).' 2>&1', $memory, $ended);
+$is('a large zip in a queue that is nearly full: '.implode(' ', $memory), 0, $ended);
+
 echo "$asked looked at, $wrong wrong\n";
 exit($wrong === 0 ? 0 : 1);

@@ -12,6 +12,9 @@ final class Entries
     /** The table of a zip stands at its end; no save has a larger one. */
     private const int TAIL = 24_000_000;
 
+    /** The last words of a zip, which say where its table begins, are much shorter than this. */
+    private const int END = 1_000_000;
+
     private const int MOST = 100_000;
 
     /** More entries in one folder than the node is asked to list later. */
@@ -124,28 +127,31 @@ final class Entries
 
     private function zip(int $length, callable $pour): void
     {
-        $tail = '';
-        $got = 0;
-        $pour(function (string $more) use (&$tail, &$got): void {
-            $got += strlen($more);
-            $tail .= $more;
-            if (strlen($tail) > self::TAIL * 2) {
-                $tail = substr($tail, -self::TAIL);
-            }
-        });
-        if ($got !== $length) {
-            throw new Refused('archive');
-        }
-        // The table is all we need first: it is put at its place in a file that is empty before it.
+        // The table is all we need first: it is put at its place in a file that is empty before it. Piece by piece, and never in the memory: the queue of a
+        // panel with many extensions has little left.
         $here = tempnam(sys_get_temp_dir(), 'saves');
         $parts = [];
         try {
             $file = fopen($here, 'r+b');
             ftruncate($file, $length);
-            fseek($file, $length - strlen($tail));
-            fwrite($file, $tail);
-            $table = self::table($file, $length, $tail);
-            unset($tail);
+            $from = max(0, $length - self::TAIL);
+            $got = 0;
+            fseek($file, $from);
+            $pour(function (string $more) use ($file, $from, $length, &$got): void {
+                $before = $from - $got;
+                $got += strlen($more);
+                if ($got > $length) {
+                    throw new Refused('archive');
+                }
+                if ($got > $from) {
+                    fwrite($file, $before > 0 ? substr($more, $before) : $more);
+                }
+            });
+            if ($got !== $length) {
+                throw new Refused('archive');
+            }
+            fseek($file, max(0, $length - self::END));
+            $table = self::table($file, $length, (string) stream_get_contents($file));
             $zip = new ZipArchive;
             if ($table === null || $zip->open($here, ZipArchive::RDONLY) !== true) {
                 throw new Refused('archive');
@@ -198,7 +204,7 @@ final class Entries
             }
             $begin = unpack('P', $tail, $more + 48)[1];
         }
-        if ($begin < $length - strlen($tail) || $begin >= $length) {
+        if ($begin < $length - self::TAIL || $begin >= $length) {
             return null;
         }
         fseek($file, $begin);
